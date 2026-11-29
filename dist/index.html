@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#171029">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Onda">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<title>Onda — Download de áudio e vídeo</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body data-theme="idle">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#ffcb57"/><stop offset=".47" stop-color="#f02e78"/><stop offset="1" stop-color="#7040db"/></linearGradient><symbol id="logo-youtube" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 7 4-7 4z" fill="white"/></symbol><symbol id="logo-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1ed760"/><g fill="none" stroke="#101810" stroke-linecap="round"><path d="M5.5 9q7-3 13 1" stroke-width="2.2"/><path d="M6.6 12.5q5.7-2.5 10.7 1" stroke-width="1.8"/><path d="M7.5 16q4.5-1.8 8.4.6" stroke-width="1.6"/></g></symbol><symbol id="logo-instagram" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ig)"/><g fill="none" stroke="white" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.5"/></g><circle cx="16.6" cy="7.6" r="1" fill="white"/></symbol><symbol id="logo-tiktok" viewBox="0 0 24 24"><path fill="white" stroke="#22efe7" stroke-width=".8" d="M14 2h3c.4 3 2 4.5 5 5v3a9 9 0 0 1-5-1.8V16a7 7 0 1 1-8-6.9v3.5a3.5 3.5 0 1 0 5 3.4z"/></symbol><symbol id="logo-x" viewBox="0 0 24 24"><path fill="white" d="M2 2h6l5.1 7.1L19.3 2h2.4l-7.5 8.6L22 22h-6l-5.7-8-7 8H1l8.2-9.5zm3.4 1.8 11.5 16.4h2L7.4 3.8z"/></symbol></defs></svg>
+<div id="scene" aria-hidden="true">
+<canvas id="waves"></canvas>
+<div class="ambient-brand"><svg class="logo x" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-x"/></svg><svg class="logo tiktok" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-tiktok"/></svg><svg class="logo youtube" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-youtube"/></svg><svg class="logo spotify" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-spotify"/></svg><svg class="logo instagram" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-instagram"/></svg></div>
+</div>
+<main>
+<div class="intro">
+<h1>Do link ao<br><em>download.</em></h1>
+<p id="subtitle" aria-live="polite">Cole um link para começar.</p>
+</div>
+<div class="workbench">
+<form id="link-form">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l4-4A4 4 0 0 0 14 3.8l-2.3 2.3m2.3 4.4a4 4 0 0 0-5.7 0l-4 4A4 4 0 0 0 10 20.2l2.3-2.3" stroke-linecap="round"/></svg>
+<svg class="logo youtube" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-youtube"/></svg><svg class="logo spotify" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-spotify"/></svg><svg class="logo instagram" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-instagram"/></svg><svg class="logo tiktok" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-tiktok"/></svg><svg class="logo x" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-x"/></svg><input id="link" type="text" inputmode="url" enterkeyhint="go" autocapitalize="none" autocorrect="off" aria-describedby="status" spellcheck="false" autocomplete="off" aria-label="Link da mídia" placeholder="Cole o link aqui">
+<button id="paste" type="button">Colar</button>
+<button id="clear" type="button" aria-label="Limpar link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM8.5 7.25 12 10.75l3.5-3.5 1.25 1.25-3.5 3.5 3.5 3.5-1.25 1.25-3.5-3.5-3.5 3.5-1.25-1.25 3.5-3.5-3.5-3.5Z"/></svg></button>
+</form>
+<noscript>Ative o JavaScript para buscar a mídia e escolher a qualidade.</noscript>
+<div id="formats" hidden>
+<button id="media-card" type="button" aria-haspopup="dialog" aria-controls="quality">
+<span class="art"><span aria-hidden="true">♫</span><img id="cover" alt="" referrerpolicy="no-referrer" hidden></span>
+<span class="credit"><strong id="media-title"></strong><span id="media-artist"></span><small id="media-action"></small></span>
+<span class="card-chevron" aria-hidden="true">›</span>
+</button>
+</div>
+<a id="spotify" target="_blank" rel="noopener noreferrer" hidden>Abrir no Spotify</a>
+<p id="status" role="status"></p>
+<button id="retry-search" type="button" hidden>Buscar novamente</button>
+<ul id="platforms" role="list" aria-label="Plataformas reconhecidas"><li><svg class="logo youtube" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-youtube"/></svg> YouTube</li><li><svg class="logo spotify" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-spotify"/></svg> Spotify</li><li><svg class="logo x" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-x"/></svg> X (Twitter)</li><li><svg class="logo tiktok" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-tiktok"/></svg> TikTok</li><li><svg class="logo instagram" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo-instagram"/></svg> Instagram</li></ul>
+<div id="countdown" aria-hidden="true" hidden><span></span><progress max="15"></progress></div>
+</div>
+</main>
+<dialog id="quality" aria-labelledby="quality-title">
+<h2 id="quality-title" tabindex="-1" autofocus></h2>
+<div id="choices"></div>
+<button id="cancel" type="button">Cancelar</button>
+</dialog>
+</body>
+</html>

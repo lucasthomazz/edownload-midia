@@ -1,0 +1,31 @@
+[Unit]
+Description=Onda media converter
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/projetos/onda
+Environment=HOST=127.0.0.1
+Environment=PORT=4175
+RuntimeDirectory=onda
+RuntimeDirectoryMode=0700
+Environment=TMPDIR=%t/onda
+Environment=XDG_CACHE_HOME=%t/onda/cache
+CPUQuota=200%
+MemoryHigh=1G
+MemoryMax=2G
+MemorySwapMax=0
+TasksMax=192
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=120
+LimitFSIZE=128M
+Environment=PATH=%h/projetos/onda/.runtime/yt-dlp/bin:%h/projetos/onda/.runtime/ffmpeg:%h/.local/bin:/usr/bin:/bin
+ExecStartPre=%h/projetos/onda/.runtime/yt-dlp/bin/yt-dlp --version
+ExecStartPre=%h/projetos/onda/.runtime/ffmpeg/ffmpeg -version
+ExecStartPre=%h/projetos/onda/.runtime/ffmpeg/ffprobe -version
+ExecStart=%h/.local/bin/node server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

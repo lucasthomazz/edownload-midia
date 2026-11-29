@@ -1,0 +1,10 @@
+[Unit]
+Description=Onda public availability and download check
+After=onda.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projetos/onda
+ExecStart=%h/.local/bin/node monitor.mjs
+TimeoutStartSec=155
+NoNewPrivileges=yes

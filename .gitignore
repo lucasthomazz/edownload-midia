@@ -1,0 +1,16 @@
+/.runtime/
+/node_modules/
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db
+/data/
+/backups/
+/downloads/
